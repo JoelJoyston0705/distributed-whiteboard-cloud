@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: whiteboard-redis-dev
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data-dev:/data
+    command: redis-server --appendonly yes
+    networks:
+      - whiteboard-dev-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  whiteboard:
+    build:
+      context: ../whiteboard-app
+      dockerfile: Dockerfile
+    container_name: whiteboard-app-dev
+    ports:
+      - "3000:3000"
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - PORT=3000
+    volumes:
+      - ../whiteboard-app/frontend:/app/frontend:ro
+      - ../whiteboard-app/backend/server.js:/app/backend/server.js:ro
+    networks:
+      - whiteboard-dev-network
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+networks:
+  whiteboard-dev-network:
+    driver: bridge
+
+volumes:
+  redis-data-dev:
+    driver: local
+

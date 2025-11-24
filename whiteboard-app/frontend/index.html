@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distributed Whiteboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 Distributed Whiteboard</h1>
+            <div class="status">
+                <span id="status-indicator" class="status-dot"></span>
+                <span id="status-text">Connecting...</span>
+            </div>
+        </header>
+        
+        <div class="controls">
+            <button id="clear-btn" class="btn btn-clear">Clear Board</button>
+            <div class="color-picker">
+                <label for="color">Color:</label>
+                <input type="color" id="color" value="#000000">
+            </div>
+            <div class="brush-size">
+                <label for="brush-size">Brush Size:</label>
+                <input type="range" id="brush-size" min="1" max="20" value="5">
+                <span id="brush-size-value">5</span>
+            </div>
+        </div>
+        
+        <canvas id="whiteboard"></canvas>
+        
+        <footer>
+            <p>Draw on the canvas to see real-time synchronization across all nodes!</p>
+        </footer>
+    </div>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
